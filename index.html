@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Позиционирование и псевдоэлементы</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- fixed: не двигается при прокрутке -->
+    <header class="toolbar">
+      <a href="#home">Главная</a>
+      <a href="#position">Position</a>
+      <a href="#zindex">z-index</a>
+      <a href="#pseudo">Псевдоэлементы</a>
+    </header>
+
+    <main class="content" id="home">
+      <h1>Позиционирование элементов. Псевдоэлементы</h1>
+      <p class="lead">
+        Учебный сайт по теме: <code>static</code>, <code>relative</code>,
+        <code>absolute</code>, <code>fixed</code>, <code>z-index</code> и
+        псевдоэлементы <code>::before</code>, <code>::after</code>,
+        <code>::first-letter</code>, <code>::first-line</code>,
+        <code>::selection</code>.
+      </p>
+      <p class="hint">Выделите этот абзац мышью — сработает ::selection.</p>
+
+      <section id="position">
+        <h2>1. position: absolute</h2>
+        <p>Элемент вынут из потока. Координаты относительно окна (если у предков static).</p>
+        <div class="demo-space">
+          <div class="header-abs">absolute left:100px; top:50px</div>
+          <p>HELLO WORLD (текст идёт так, будто absolute-блока нет)</p>
+        </div>
+
+        <h2>2. absolute внутри absolute</h2>
+        <div class="abs-stage">
+          <div class="outer-abs">
+            outer: absolute
+            <div class="inner-abs">inner</div>
+          </div>
+        </div>
+
+        <h2>3. relative + absolute (точка привязки — родитель)</h2>
+        <div class="outer-rel">
+          outer: relative
+          <div class="inner-on-rel">inner: absolute</div>
+        </div>
+
+        <h2>4. relative — сдвиг от своего места</h2>
+        <div class="box static-box">static (по умолчанию)</div>
+        <div class="box relative-box">relative; top: 15px; left: 20px</div>
+      </section>
+
+      <section id="zindex">
+        <h2>5. z-index при наложении</h2>
+        <div class="stack">
+          <div class="redBlock">red z-index: 100</div>
+          <div class="blueBlock">blue z-index: 1</div>
+        </div>
+        <p>Красный блок выше синего за счёт большего z-index.</p>
+      </section>
+
+      <section id="pseudo">
+        <h2>6. Псевдоэлементы</h2>
+
+        <p class="dropcap">
+          Но он ничего не видал. Над ним не было ничего уже, кроме неба, —
+          высокого неба, не ясного, но все-таки неизмеримо высокого, с тихо
+          ползущими по нем серыми облаками. Первая буква и первая строка
+          оформлены через ::first-letter и ::first-line.
+        </p>
+
+        <p>
+          <span class="warning"
+            >Не пытайтесь засунуть язык в электрическую розетку.</span
+          >
+        </p>
+        <p class="note">
+          У .warning добавлены ::before («Важно! ») и ::after (« Будьте
+          осторожны!»).
+        </p>
+
+        <ul class="fancy-list">
+          <li>Пункт со стрелкой через ::before</li>
+          <li>Ещё один пункт</li>
+          <li>И третий</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. fixed — панель внизу</h2>
+        <p>
+          Внизу экрана закреплена кнопка «Наверх» (position: fixed). Прокрутите
+          страницу — она останется на месте.
+        </p>
+        <p class="filler">
+          Дополнительный текст для прокрутки. Lorem ipsum dolor sit amet,
+          consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore
+          et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud
+          exercitation ullamco laboris. Повторим абзац ещё раз, чтобы страница
+          стала длиннее и было удобно проверить fixed-элементы.
+        </p>
+        <p class="filler">
+          Ещё один абзац: адаптивность здесь не главная цель, важны position и
+          псевдоэлементы из темы занятия.
+        </p>
+      </section>
+    </main>
+
+    <a class="to-top" href="#home" title="Наверх">↑</a>
+  </body>
+</html>
